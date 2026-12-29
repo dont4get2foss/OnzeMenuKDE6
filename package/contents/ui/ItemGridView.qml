@@ -133,6 +133,12 @@ FocusScope {
                 if (kicker.dragSource.parent === gridView.contentItem) {
                     if (item !== kicker.dragSource) {
                         item.GridView.view.model.moveRow(dragSource.itemIndex, item.itemIndex);
+                        // Reposition the delegates now: they normally move on the next frame, and drag
+                        // events can arrive faster than frames. Until then itemAt() still returns the item
+                        // that was just displaced, so the next event would move the dragged item back, and
+                        // so on; each move also saves the order to disk, which froze the menu for seconds.
+                        // The layout also starts the move transition, so "animating" holds off further moves.
+                        gridView.forceLayout();
                     }
                 } else if (kicker.dragSource.GridView.view.model.favoritesModel === itemGrid.model
                            && !itemGrid.model.isFavorite(kicker.dragSource.favoriteId)) {
