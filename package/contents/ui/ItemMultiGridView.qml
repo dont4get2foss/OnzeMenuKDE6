@@ -67,6 +67,18 @@ PlasmaComponents3.ScrollView {
         return repeater.itemAt(index).itemGrid;
     }
 
+    // Plasma 6's RunnerModel lost deleteWhenEmpty, so runners without matches keep an empty
+    // section. Those sections are hidden, and keyboard navigation skips them.
+    function nonEmptySubGrid(from, step) {
+        for (var i = from; i >= 0 && i < repeater.count; i += step) {
+            var grid = subGridAt(i);
+            if (grid && grid.count > 0) {
+                return grid;
+            }
+        }
+        return null;
+    }
+
     function tryActivate(row, col) { // FIXME TODO: Cleanup messy algo.
         if (flickableItem.contentY > 0) {
             row = 0;
@@ -77,6 +89,10 @@ PlasmaComponents3.ScrollView {
 
         for (var i = 0; i < repeater.count; i++) {
             var grid = subGridAt(i);
+
+            if (grid.count === 0) {
+                continue;
+            }
 
             if (rows <= row) {
                 target = grid;
@@ -111,7 +127,7 @@ PlasmaComponents3.ScrollView {
                 delegate: Item {
                     width: itemColumn.width
                     height:  gridViewLabel.height + gridView.height + (index == repeater.count - 1 ? 0 : Kirigami.Units.smallSpacing)
-                    //visible:  gridView.count > 0
+                    visible: gridView.count > 0
 
                     property Item itemGrid: gridView
 
@@ -176,7 +192,7 @@ PlasmaComponents3.ScrollView {
                         }
 
                         onCountChanged: {
-                            if (itemMultiGrid.grabFocus && index == 0 && count > 0) {
+                            if (itemMultiGrid.grabFocus && count > 0 && itemMultiGrid.nonEmptySubGrid(0, 1) === gridView) {
                                 currentIndex = 0;
                                 focus = true;
                             }
@@ -217,8 +233,8 @@ PlasmaComponents3.ScrollView {
                         }
 
                         onKeyNavUp: {
-                            if (index > 0) {
-                                var prevGrid = subGridAt(index - 1);
+                            var prevGrid = itemMultiGrid.nonEmptySubGrid(index - 1, -1);
+                            if (prevGrid) {
                                 prevGrid.tryActivate(prevGrid.lastRow(), currentCol());
                             } else {
                                 itemMultiGrid.keyNavUp();
@@ -226,8 +242,9 @@ PlasmaComponents3.ScrollView {
                         }
 
                         onKeyNavDown: {
-                            if (index < repeater.count - 1) {
-                                subGridAt(index + 1).tryActivate(0, currentCol());
+                            var nextGrid = itemMultiGrid.nonEmptySubGrid(index + 1, 1);
+                            if (nextGrid) {
+                                nextGrid.tryActivate(0, currentCol());
                             } else {
                                 itemMultiGrid.keyNavDown();
                             }
