@@ -17,14 +17,13 @@
  *   51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA .        *
  ***************************************************************************/
 
-import QtQuick 2.4
+import QtQuick
 
-import org.kde.plasma.core 2.0 as PlasmaCore
-import org.kde.plasma.extras 2.0 as PlasmaExtras
+import org.kde.plasma.components as PlasmaComponents3
+import org.kde.plasma.extras as PlasmaExtras
+import org.kde.kirigami as Kirigami
 
-import org.kde.plasma.private.kicker 0.1 as Kicker
-
-PlasmaExtras.ScrollArea {
+PlasmaComponents3.ScrollView {
     id: itemMultiGrid
     anchors.fill: parent
     implicitHeight: itemColumn.implicitHeight
@@ -42,10 +41,10 @@ PlasmaExtras.ScrollArea {
     property int aCellHeight
     property int aCellWidth
 
-    verticalScrollBarPolicy: Qt.ScrollBarAsNeeded
-    horizontalScrollBarPolicy: Qt.ScrollBarAlwaysOff
+    readonly property Flickable flickableItem: flickable
 
-    flickableItem.flickableDirection: Flickable.VerticalFlick
+    PlasmaComponents3.ScrollBar.vertical.policy: PlasmaComponents3.ScrollBar.AsNeeded
+    PlasmaComponents3.ScrollBar.horizontal.policy: PlasmaComponents3.ScrollBar.AlwaysOff
 
     onFocusChanged: {
         if (!focus) {
@@ -60,7 +59,6 @@ PlasmaExtras.ScrollArea {
     }
 
     function tryActivate(row, col) { // FIXME TODO: Cleanup messy algo.
-        console.log("on try activate multigrid")
         if (flickableItem.contentY > 0) {
             row = 0;
         }
@@ -85,143 +83,145 @@ PlasmaExtras.ScrollArea {
         }
     }
 
-    Column {
-        id: itemColumn
+    Flickable {
+        id: flickable
 
-        width: itemMultiGrid.width //- PlasmaCore.Units.gridUnit
+        flickableDirection: Flickable.VerticalFlick
+        boundsBehavior: Flickable.StopAtBounds
+        contentWidth: width
+        contentHeight: itemColumn.implicitHeight
 
-        Repeater {
-            id: repeater
+        Column {
+            id: itemColumn
 
-            delegate: Item {
-                width: itemColumn.width
-                height:  gridViewLabel.height + gridView.height + (index == repeater.count - 1 ? 0 : PlasmaCore.Units.smallSpacing)
-                //visible:  gridView.count > 0
+            width: flickable.width
 
-                property Item itemGrid: gridView
+            Repeater {
+                id: repeater
 
-                PlasmaExtras.Heading {
-                    id: gridViewLabel
-                    anchors.top: parent.top
-                    anchors.left: parent.left
-                    anchors.leftMargin: PlasmaCore.Units.smallSpacing
-                    height: dummyHeading.height
-                    wrapMode: Text.NoWrap
-                    color: theme.textColor
-                    font.bold: true
-                    font.weight: Font.DemiBold
-                    level: 5
-                    verticalAlignment: Qt.AlignVCenter
-                    text: repeater.model.modelForRow(index) ? repeater.model.modelForRow(index).description : ""
-                }
+                delegate: Item {
+                    width: itemColumn.width
+                    height:  gridViewLabel.height + gridView.height + (index == repeater.count - 1 ? 0 : Kirigami.Units.smallSpacing)
+                    //visible:  gridView.count > 0
 
-                Rectangle{
-                    anchors.right: parent.right
-                    anchors.verticalCenter: gridViewLabel.verticalCenter
-                    height: 1
-                    width: parent.width - gridViewLabel.implicitWidth - PlasmaCore.Units.largeSpacing*2
-                    color: theme.textColor
-                    opacity: 0.15
-                }
+                    property Item itemGrid: gridView
 
-                MouseArea {
-                    width: parent.width
-                    height: parent.height
-                    onClicked: root.toggle()
-                }
-
-                ItemGridView {
-                    id: gridView
-
-                    anchors {
-                        top: gridViewLabel.bottom
-                        topMargin: PlasmaCore.Units.smallSpacing
+                    PlasmaExtras.Heading {
+                        id: gridViewLabel
+                        anchors.top: parent.top
+                        anchors.left: parent.left
+                        anchors.leftMargin: Kirigami.Units.smallSpacing
+                        height: dummyHeading.height
+                        wrapMode: Text.NoWrap
+                        color: Kirigami.Theme.textColor
+                        font.bold: true
+                        font.weight: Font.DemiBold
+                        level: 5
+                        verticalAlignment: Qt.AlignVCenter
+                        text: repeater.model.modelForRow(index) ? repeater.model.modelForRow(index).description : ""
                     }
 
-                    width: parent.width
-                    //height: Math.ceil(count / Math.floor(width / root.tileSide)) * root.tileSide
-                    height: gridView.count ? gridView.count * aCellHeight : 0
-
-                    cellWidth:  isSquare ? root.tileSide : aCellWidth
-                    cellHeight: isSquare ? root.tileSide : aCellHeight
-                    iconSize: root.iconSize
-                    square: isSquare
-                    verticalScrollBarPolicy: Qt.ScrollBarAlwaysOff
-
-                    model: repeater.model.modelForRow(index)
-
-                    onFocusChanged: {
-                        if (focus) {
-                            itemMultiGrid.focus = true;
-                        }
+                    Rectangle{
+                        anchors.right: parent.right
+                        anchors.verticalCenter: gridViewLabel.verticalCenter
+                        height: 1
+                        width: parent.width - gridViewLabel.implicitWidth - Kirigami.Units.largeSpacing*2
+                        color: Kirigami.Theme.textColor
+                        opacity: 0.15
                     }
 
-                    onCountChanged: {
-                        if (itemMultiGrid.grabFocus && index == 0 && count > 0) {
-                            currentIndex = 0;
-                            focus = true;
-                        }
+                    MouseArea {
+                        width: parent.width
+                        height: parent.height
+                        onClicked: root.toggle()
                     }
 
-                    onCurrentItemChanged: {
-                        if (!currentItem) {
-                            return;
+                    ItemGridView {
+                        id: gridView
+
+                        anchors {
+                            top: gridViewLabel.bottom
+                            topMargin: Kirigami.Units.smallSpacing
                         }
 
-                        if (index == 0 && currentRow() === 0) {
-                            itemMultiGrid.flickableItem.contentY = 0;
-                            return;
+                        width: parent.width
+                        //height: Math.ceil(count / Math.floor(width / root.tileSide)) * root.tileSide
+                        height: gridView.count ? gridView.count * aCellHeight : 0
+
+                        cellWidth:  isSquare ? root.tileSide : aCellWidth
+                        cellHeight: isSquare ? root.tileSide : aCellHeight
+                        iconSize: root.iconSize
+                        square: isSquare
+                        verticalScrollBarPolicy: PlasmaComponents3.ScrollBar.AlwaysOff
+                        // Scrolling is handled by the outer view.
+                        interactive: false
+
+                        model: repeater.model.modelForRow(index)
+
+                        onFocusChanged: {
+                            if (focus) {
+                                itemMultiGrid.focus = true;
+                            }
                         }
 
-                        var y = currentItem.y;
-                        y = contentItem.mapToItem(itemMultiGrid.flickableItem.contentItem, 0, y).y;
+                        onCountChanged: {
+                            if (itemMultiGrid.grabFocus && index == 0 && count > 0) {
+                                currentIndex = 0;
+                                focus = true;
+                            }
+                        }
 
-                        if (y < itemMultiGrid.flickableItem.contentY) {
-                            itemMultiGrid.flickableItem.contentY = y;
-                        } else {
-                            y += isSquare ? root.tileSide : aCellHeight;
-                            y -= itemMultiGrid.flickableItem.contentY;
-                            y -= itemMultiGrid.viewport.height;
+                        onCurrentItemChanged: {
+                            if (!currentItem) {
+                                return;
+                            }
 
-                            if (y > 0) {
-                                itemMultiGrid.flickableItem.contentY += y;
+                            if (index == 0 && currentRow() === 0) {
+                                itemMultiGrid.flickableItem.contentY = 0;
+                                return;
+                            }
+
+                            var y = currentItem.y;
+                            y = contentItem.mapToItem(itemMultiGrid.flickableItem.contentItem, 0, y).y;
+
+                            if (y < itemMultiGrid.flickableItem.contentY) {
+                                itemMultiGrid.flickableItem.contentY = y;
+                            } else {
+                                y += isSquare ? root.tileSide : aCellHeight;
+                                y -= itemMultiGrid.flickableItem.contentY;
+                                y -= itemMultiGrid.flickableItem.height;
+
+                                if (y > 0) {
+                                    itemMultiGrid.flickableItem.contentY += y;
+                                }
+                            }
+                        }
+
+                        onKeyNavLeft: {
+                            itemMultiGrid.keyNavLeft(index);
+                        }
+
+                        onKeyNavRight: {
+                            itemMultiGrid.keyNavRight(index);
+                        }
+
+                        onKeyNavUp: {
+                            if (index > 0) {
+                                var prevGrid = subGridAt(index - 1);
+                                prevGrid.tryActivate(prevGrid.lastRow(), currentCol());
+                            } else {
+                                itemMultiGrid.keyNavUp();
+                            }
+                        }
+
+                        onKeyNavDown: {
+                            if (index < repeater.count - 1) {
+                                subGridAt(index + 1).tryActivate(0, currentCol());
+                            } else {
+                                itemMultiGrid.keyNavDown();
                             }
                         }
                     }
-
-                    onKeyNavLeft: {
-                        itemMultiGrid.keyNavLeft(index);
-                    }
-
-                    onKeyNavRight: {
-                        itemMultiGrid.keyNavRight(index);
-                    }
-
-                    onKeyNavUp: {
-                        if (index > 0) {
-                            var prevGrid = subGridAt(index - 1);
-                            prevGrid.tryActivate(prevGrid.lastRow(), currentCol());
-                        } else {
-                            itemMultiGrid.keyNavUp();
-                        }
-                    }
-
-                    onKeyNavDown: {
-                        if (index < repeater.count - 1) {
-                            subGridAt(index + 1).tryActivate(0, currentCol());
-                        } else {
-                            itemMultiGrid.keyNavDown();
-                        }
-                    }
-                }
-
-                // HACK: Steal wheel events from the nested grid view and forward them to
-                // the ScrollView's internal WheelArea.
-                Kicker.WheelInterceptor {
-                    anchors.fill: gridView
-                    z: 1
-
-                    destination: findWheelArea(itemMultiGrid.flickableItem)
                 }
             }
         }

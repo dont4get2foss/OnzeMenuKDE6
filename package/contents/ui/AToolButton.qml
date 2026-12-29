@@ -1,21 +1,23 @@
-import QtQuick 2.0
-import QtQuick.Controls 1.0
-import QtQuick.Layouts 1.1
-import org.kde.plasma.core 2.0 as PlasmaCore
+import QtQuick
+import QtQuick.Layouts
+
+import org.kde.plasma.plasmoid
+import org.kde.plasma.components as PlasmaComponents3
+import org.kde.kirigami as Kirigami
 
 Rectangle{
 
     id:item
 
-    implicitHeight: Math.floor( PlasmaCore.Units.gridUnit * 1.8)
-    width: Math.floor(lb.implicitWidth + PlasmaCore.Units.smallSpacing * 5 + icon.width)
+    implicitHeight: Math.floor( Kirigami.Units.gridUnit * 1.8)
+    width: Math.floor(lb.implicitWidth + Kirigami.Units.smallSpacing * 5 + icon.width)
 
 
     border.width: 1
-    border.color: mouseItem.containsMouse ? theme.highlightColor  : colorWithAlpha(theme.textColor,0.2)
+    border.color: mouseItem.containsMouse ? Kirigami.Theme.highlightColor  : colorWithAlpha(Kirigami.Theme.textColor,0.2)
     radius: 2
-    color: theme.backgroundColor
-    smooth: plasmoid.configuration.iconSmooth
+    color: Kirigami.Theme.backgroundColor
+    smooth: Plasmoid.configuration.iconSmooth
 
 
     property alias text: lb.text
@@ -28,20 +30,20 @@ Rectangle{
     RowLayout{
         id: row
         anchors.fill: parent
-        anchors.leftMargin: PlasmaCore.Units.smallSpacing * 2
-        anchors.rightMargin: PlasmaCore.Units.smallSpacing * 2
-        spacing: PlasmaCore.Units.smallSpacing
+        anchors.leftMargin: Kirigami.Units.smallSpacing * 2
+        anchors.rightMargin: Kirigami.Units.smallSpacing * 2
+        spacing: Kirigami.Units.smallSpacing
         LayoutMirroring.enabled: mirror
 
-        Label{
+        PlasmaComponents3.Label {
             id: lb
-            color: theme.textColor
+            color: Kirigami.Theme.textColor
         }
-        PlasmaCore.IconItem {
+        Kirigami.Icon {
             id: icon
-            implicitHeight: PlasmaCore.Units.gridUnit
+            implicitHeight: Kirigami.Units.gridUnit
             implicitWidth: implicitHeight
-            smooth: plasmoid.configuration.iconSmooth
+            smooth: Plasmoid.configuration.iconSmooth
         }
     }
 

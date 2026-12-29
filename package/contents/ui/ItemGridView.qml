@@ -17,13 +17,13 @@
  *   51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA .        *
  ***************************************************************************/
 
-import QtQuick 2.4
+import QtQuick
 
-import org.kde.plasma.core 2.0 as PlasmaCore
-import org.kde.plasma.components 2.0 as PlasmaComponents
-import org.kde.plasma.extras 2.0 as PlasmaExtras
-import org.kde.kquickcontrolsaddons 2.0
-import org.kde.draganddrop 2.0
+import org.kde.plasma.components as PlasmaComponents3
+import org.kde.plasma.extras as PlasmaExtras
+import org.kde.ksvg as KSvg
+import org.kde.kirigami as Kirigami
+import org.kde.draganddrop
 
 FocusScope {
     id: itemGrid
@@ -51,8 +51,9 @@ FocusScope {
     property alias cellHeight: gridView.cellHeight
     property alias iconSize: gridView.iconSize
 
-    property alias horizontalScrollBarPolicy: scrollArea.horizontalScrollBarPolicy
-    property alias verticalScrollBarPolicy: scrollArea.verticalScrollBarPolicy
+    property alias interactive: gridView.interactive
+    property int horizontalScrollBarPolicy: PlasmaComponents3.ScrollBar.AlwaysOff
+    property int verticalScrollBarPolicy: PlasmaComponents3.ScrollBar.AsNeeded
 
     onDropEnabledChanged: {
         if (!dropEnabled && "dropPlaceHolderIndex" in model) {
@@ -109,7 +110,7 @@ FocusScope {
     ActionMenu {
         id: actionMenu
 
-        onActionClicked: {
+        onActionClicked: (actionId, actionArgument) => {
             visualParent.actionTriggered(actionId, actionArgument);
         }
     }
@@ -119,7 +120,7 @@ FocusScope {
 
         anchors.fill: parent
 
-        onDragMove: {
+        onDragMove: event => {
             if (!itemGrid.dropEnabled || gridView.animating || !kicker.dragSource) {
                 return;
             }
@@ -166,7 +167,7 @@ FocusScope {
             }
         }
 
-        onDrop: {
+        onDrop: event => {
             if (kicker.dragSource && kicker.dragSource.parent !== gridView.contentItem && kicker.dragSource.GridView.view.model.favoritesModel === itemGrid.model) {
                 itemGrid.model.addFavorite(kicker.dragSource.favoriteId, itemGrid.model.dropPlaceholderIndex);
                 gridView.currentIndex = -1;
@@ -199,14 +200,15 @@ FocusScope {
             }
         }
 
-        PlasmaExtras.ScrollArea {
+        PlasmaComponents3.ScrollView {
             id: scrollArea
 
             anchors.fill: parent
 
             focus: true
 
-            horizontalScrollBarPolicy: Qt.ScrollBarAlwaysOff
+            PlasmaComponents3.ScrollBar.horizontal.policy: itemGrid.horizontalScrollBarPolicy
+            PlasmaComponents3.ScrollBar.vertical.policy: itemGrid.verticalScrollBarPolicy
 
             GridView {
                 id: gridView
@@ -215,7 +217,7 @@ FocusScope {
 
                 property bool usesPlasmaTheme: false
 
-                property int iconSize: PlasmaCore.Units.iconSizes.huge
+                property int iconSize: Kirigami.Units.iconSizes.huge
 
                 property bool animating: false
                 property int animationDuration: itemGrid.dropEnabled ? resetAnimationDurationTimer.interval : 0
@@ -265,13 +267,13 @@ FocusScope {
                 highlight: Item {
                     property bool isDropPlaceHolder: "dropPlaceholderIndex" in itemGrid.model && itemGrid.currentIndex === itemGrid.model.dropPlaceholderIndex
 
-                    PlasmaComponents.Highlight {
+                    PlasmaExtras.Highlight {
                         visible: gridView.currentItem && !isDropPlaceHolder
 
                         anchors.fill: parent
                     }
 
-                    PlasmaCore.FrameSvgItem {
+                    KSvg.FrameSvgItem {
                         visible: gridView.currentItem && isDropPlaceHolder
 
                         anchors.fill: parent
@@ -281,7 +283,7 @@ FocusScope {
 
                         opacity: 0.5
 
-                        PlasmaCore.IconItem {
+                        Kirigami.Icon {
                             anchors {
                                 right: parent.right
                                 rightMargin: parent.margins.right
@@ -289,7 +291,7 @@ FocusScope {
                                 bottomMargin: parent.margins.bottom
                             }
 
-                            width: PlasmaCore.Units.iconSizes.smallMedium
+                            width: Kirigami.Units.iconSizes.smallMedium
                             height: width
 
                             source: "list-add"
@@ -317,7 +319,7 @@ FocusScope {
                     currentIndex = -1;
                 }
 
-                Keys.onLeftPressed: {
+                Keys.onLeftPressed: event => {
                     if (itemGrid.currentCol() !== 0) {
                         event.accepted = true;
                         moveCurrentIndexLeft();
@@ -326,7 +328,7 @@ FocusScope {
                     }
                 }
 
-                Keys.onRightPressed: {
+                Keys.onRightPressed: event => {
                     var columns = Math.floor(width / cellWidth);
 
                     if (itemGrid.currentCol() !== columns - 1 && currentIndex != count -1) {
@@ -337,7 +339,7 @@ FocusScope {
                     }
                 }
 
-                Keys.onUpPressed: {
+                Keys.onUpPressed: event => {
                     if (itemGrid.currentRow() !== 0) {
                         event.accepted = true;
                         moveCurrentIndexUp();
@@ -347,7 +349,7 @@ FocusScope {
                     }
                 }
 
-                Keys.onDownPressed: {
+                Keys.onDownPressed: event => {
                     if (itemGrid.currentRow() < itemGrid.lastRow()) {
                         // Fix moveCurrentIndexDown()'s lack of proper spatial nav down
                         // into partial columns.
@@ -434,8 +436,8 @@ FocusScope {
                                        gridView.currentItem.openActionMenu(mapped.x, mapped.y);
                                    }
                                } else {
-                                   var mapped = mapToItem(rootItem, mouse.x, mouse.y);
-                                   contextMenu.open(mapped.x, mapped.y);
+                                   contextMenu.visualParent = hoverArea;
+                                   contextMenu.open(mouse.x, mouse.y);
                                }
                            } else {
                                pressedItem = gridView.currentItem;
@@ -468,10 +470,10 @@ FocusScope {
                                    if (gridView.currentIndex != -1) {
                                        if (itemGrid.dragEnabled && pressX != -1 && dragHelper.isDrag(pressX, pressY, mouse.x, mouse.y)) {
                                            if ("pluginName" in item.m) {
-                                               dragHelper.startDrag(kicker, item.url, item.icon,
+                                               dragHelper.startDrag(kicker, item.url, typeof item.icon === "string" ? item.icon : "",
                                                                     "text/x-plasmoidservicename", item.m.pluginName);
                                            } else {
-                                               dragHelper.startDrag(kicker, item.url, item.icon);
+                                               dragHelper.startDrag(kicker, item.url, typeof item.icon === "string" ? item.icon : "");
                                            }
 
                                            kicker.dragSource = item;

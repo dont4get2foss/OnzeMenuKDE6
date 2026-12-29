@@ -17,10 +17,12 @@
  *   51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA .        *
  ***************************************************************************/
 
-import QtQuick 2.0
+import QtQuick
 
-import org.kde.plasma.core 2.0 as PlasmaCore
-import org.kde.plasma.components 2.0 as PlasmaComponents
+import org.kde.plasma.plasmoid
+import org.kde.plasma.core as PlasmaCore
+import org.kde.plasma.components as PlasmaComponents3
+import org.kde.kirigami as Kirigami
 
 import "code/tools.js" as Tools
 
@@ -36,7 +38,7 @@ Item {
     property int itemIndex: model.index
     property string favoriteId: model.favoriteId !== undefined ? model.favoriteId : ""
     property url url: model.url !== undefined ? model.url : ""
-    property variant icon: model.decoration !== undefined ? model.decoration : ""
+    property var icon: model.decoration !== undefined ? model.decoration : ""
     property var m: model
     property bool hasActionList: ((model.favoriteId !== null)
                                   || (("hasActionList" in model) && (model.hasActionList === true)))
@@ -59,36 +61,34 @@ Item {
     }
 
 
-    PlasmaCore.IconItem {
+    Kirigami.Icon {
         id: icon
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.verticalCenter: parent.verticalCenter
-        anchors.verticalCenterOffset: - PlasmaCore.Units.gridUnit
+        anchors.verticalCenterOffset: - Kirigami.Units.gridUnit
         width:  iconSize
         height: width
-        colorGroup: PlasmaCore.Theme.ComplementaryColorGroup
         animated: false
-        usesPlasmaTheme: item.GridView.view.usesPlasmaTheme
         source: model.decoration
-        smooth: plasmoid.configuration.iconSmooth
+        smooth: Plasmoid.configuration.iconSmooth
     }
 
-    PlasmaComponents.Label {
+    PlasmaComponents3.Label {
         id: label
         visible: showLabel
         anchors {
             horizontalCenter: icon.horizontalCenter
             top: icon.bottom
-            topMargin: PlasmaCore.Units.smallSpacing
+            topMargin: Kirigami.Units.smallSpacing
         }
-        width: parent.width - PlasmaCore.Units.largeSpacing
+        width: parent.width - Kirigami.Units.largeSpacing
         maximumLineCount: 2
-        height: PlasmaCore.Units.gridUnit * 2
+        height: Kirigami.Units.gridUnit * 2
         elide: Text.ElideRight
         horizontalAlignment: Qt.AlignHCenter
         verticalAlignment: Qt.AlignTop
         wrapMode: Text.Wrap
-        color: theme.textColor
+        color: Kirigami.Theme.textColor
         text: ("name" in model ? model.name : model.display)
 
     }
@@ -105,7 +105,7 @@ Item {
         onContainsMouseChanged: item.GridView.view.itemContainsMouseChanged(containsMouse)
     }
 
-    Keys.onPressed: {
+    Keys.onPressed: event => {
         if (event.key === Qt.Key_Menu && hasActionList) {
             event.accepted = true;
             openActionMenu(item);

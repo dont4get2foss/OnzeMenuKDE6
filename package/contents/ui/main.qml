@@ -17,86 +17,81 @@
  *   51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA .        *
  ***************************************************************************/
 
-import QtQuick 2.0
-import QtQuick.Layouts 1.1
-import org.kde.plasma.plasmoid 2.0
+import QtQuick
+import QtQuick.Layouts
 
-import org.kde.plasma.core 2.0 as PlasmaCore
-import org.kde.plasma.components 2.0 as PlasmaComponents
+import org.kde.plasma.plasmoid
+import org.kde.plasma.core as PlasmaCore
+import org.kde.plasma.components as PlasmaComponents3
+import org.kde.ksvg as KSvg
 
-import org.kde.plasma.private.kicker 0.1 as Kicker
+import org.kde.plasma.private.kicker as Kicker
 
-Item {
+PlasmoidItem {
     id: kicker
 
     anchors.fill: parent
 
     signal reset
 
-    Plasmoid.preferredRepresentation: Plasmoid.fullRepresentation
-    Plasmoid.compactRepresentation: null
-    Plasmoid.fullRepresentation: compactRepresentation
+    preferredRepresentation: fullRepresentation
+    compactRepresentation: null
+    fullRepresentation: compactRepresentationComponent
+
+    // The menu is a separate window, so activation must not toggle the (inline) full representation.
+    activationTogglesExpanded: false
+    hideOnWindowDeactivate: true
 
     property Item dragSource: null
 
-    function action_menuedit() {
-        processRunner.runMenuEditor();
-    }
+    Plasmoid.contextualActions: [
+        PlasmaCore.Action {
+            text: i18n("Edit Applications…")
+            icon.name: "kmenuedit"
+            visible: Plasmoid.immutability !== PlasmaCore.Types.SystemImmutable
+            onTriggered: processRunner.runMenuEditor()
+        }
+    ]
 
     Component {
-        id: compactRepresentation
+        id: compactRepresentationComponent
         CompactRepresentation {}
-    }
-
-    Component {
-        id: menuRepresentation
-        MenuRepresentation {}
     }
 
     readonly property Kicker.RootModel rootModel: Kicker.RootModel {
         id: rootModel
         autoPopulate: false
 
-        appletInterface: plasmoid
+        appletInterface: kicker
 
         flat: true // have categories, but no subcategories
         showSeparators: false
-        showTopLevelItems: false//true
+        showTopLevelItems: false
 
         showAllApps: true
         showAllAppsCategorized: true
         showRecentApps: true
         showRecentDocs: true
-        showRecentContacts: false
+        showRecentFolders: false
         showPowerSession: false
+
         Component.onCompleted: {
+            favoritesModel.initForClient("org.kde.plasma.kickoff.favorites.instance-" + Plasmoid.id)
 
-            favoritesModel.initForClient("org.kde.plasma.kickoff.favorites.instance-" + plasmoid.id)
-
-            if (!plasmoid.configuration.favoritesPortedToKAstats) {
+            if (!Plasmoid.configuration.favoritesPortedToKAstats) {
                 if (favoritesModel.count < 1) {
-                    favoritesModel.portOldFavorites(plasmoid.configuration.favorites);
+                    favoritesModel.portOldFavorites(Plasmoid.configuration.favoriteApps);
                 }
-                plasmoid.configuration.favoritesPortedToKAstats = true;
+                Plasmoid.configuration.favoritesPortedToKAstats = true;
             }
         }
     }
 
-    readonly property Kicker.RecentUsageModel frequentUsageModel: Kicker.RecentUsageModel {
-        favoritesModel: rootModel.favoritesModel
-        ordering: 1 // Popular / Frequently Used
-    }
-
-    readonly property Kicker.RecentUsageModel recentUsageModel: Kicker.RecentUsageModel {
-        favoritesModel: rootModel.favoritesModel
-    }
-
     Kicker.RunnerModel {
         id: runnerModel
-        appletInterface: plasmoid
+        appletInterface: kicker
         favoritesModel: rootModel.favoritesModel
         mergeResults: false
-        deleteWhenEmpty: true
     }
 
     Kicker.DragHelper {
@@ -104,7 +99,7 @@ Item {
     }
 
     Kicker.ProcessRunner {
-        id: processRunner;
+        id: processRunner
     }
 
     Kicker.WindowSystem {
@@ -112,37 +107,26 @@ Item {
     }
 
     Connections {
-        target: plasmoid.configuration
-        function onHiddenApplicationsChanged(){
+        target: Plasmoid.configuration
+        function onHiddenApplicationsChanged() {
             rootModel.refresh(); // Force refresh on hidden
         }
     }
 
-    PlasmaCore.FrameSvgItem {
-        id : highlightItemSvg
+    KSvg.FrameSvgItem {
+        id: highlightItemSvg
         visible: false
         imagePath: "widgets/viewitem"
         prefix: "hover"
     }
 
-    PlasmaCore.FrameSvgItem {
-        id : panelSvg
-
+    KSvg.FrameSvgItem {
+        id: panelSvg
         visible: false
-
         imagePath: "widgets/panel-background"
     }
 
-    PlasmaCore.FrameSvgItem {
-        id : backgroundSvg
-
-        visible: false
-
-        imagePath: "dialogs/background"
-    }
-
-
-    PlasmaComponents.Label {
+    PlasmaComponents3.Label {
         id: toolTipDelegate
 
         width: contentWidth
@@ -150,7 +134,7 @@ Item {
 
         property Item toolTip
 
-        text: (toolTip != null) ? toolTip.text : ""
+        text: toolTip ? toolTip.text : ""
     }
 
     function resetDragSource() {
@@ -158,27 +142,11 @@ Item {
     }
 
     function enableHideOnWindowDeactivate() {
-        plasmoid.hideOnWindowDeactivate = true;
+        kicker.hideOnWindowDeactivate = true;
     }
 
     Component.onCompleted: {
-        //plasmoid.setAction("menuedit", i18n("Edit Applications..."));
-        //rootModel.refreshed.connect(reset);
-        //dragHelper.dropped.connect(resetDragSource);
-
-        if (plasmoid.hasOwnProperty("activationTogglesExpanded")) {
-            plasmoid.activationTogglesExpanded = false
-        }
-
         windowSystem.focusIn.connect(enableHideOnWindowDeactivate);
-        plasmoid.hideOnWindowDeactivate = true;
-
-        if (plasmoid.immutability !== PlasmaCore.Types.SystemImmutable) {
-            plasmoid.setAction("menuedit", i18n("Edit Applications…"), "kmenuedit");
-        }
-
-        //updateSvgMetrics();
-        //PlasmaCore.Theme.themeChanged.connect(updateSvgMetrics);
         dragHelper.dropped.connect(resetDragSource);
     }
 }
