@@ -56,8 +56,12 @@ function createFavoriteActions(i18n, favoriteModel, favoriteId) {
     }
 
 
-    if (favoriteModel.activities === undefined ||
-        favoriteModel.activities.runningActivities.length <= 1) {
+    // Plasma 6's activities consumer no longer has runningActivities; it lists them in "activities".
+    var runningActivities = favoriteModel.activities === undefined ? undefined
+        : (favoriteModel.activities.runningActivities !== undefined ? favoriteModel.activities.runningActivities
+                                                                     : favoriteModel.activities.activities);
+
+    if (runningActivities === undefined || runningActivities.length <= 1) {
         var action = {};
 
         if (favoriteModel.isFavorite(favoriteId)) {
@@ -81,7 +85,7 @@ function createFavoriteActions(i18n, favoriteModel, favoriteId) {
 
         var linkedActivities = favoriteModel.linkedActivitiesFor(favoriteId);
 
-        var activities = favoriteModel.activities.runningActivities;
+        var activities = runningActivities;
 
         // Adding the item to link/unlink to all activities
 
