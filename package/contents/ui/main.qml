@@ -92,6 +92,24 @@ PlasmoidItem {
         appletInterface: kicker
         favoritesModel: rootModel.favoritesModel
         mergeResults: false
+        // Plasma 6 no longer falls back to "all runners" for an empty list, so name them explicitly
+        // (same default set as the stock Kicker launcher).
+        runners: {
+            const results = ["krunner_services",
+                             "krunner_systemsettings",
+                             "krunner_sessions",
+                             "krunner_powerdevil",
+                             "calculator",
+                             "unitconverter"];
+
+            if (Plasmoid.configuration.useExtraRunners) {
+                // "bookmarks" is the Plasma 5 id that may still be stored in existing configs.
+                const extra = Plasmoid.configuration.extraRunners.map(id => id === "bookmarks" ? "krunner_bookmarksrunner" : id);
+                results.push(...extra);
+            }
+
+            return results;
+        }
     }
 
     Kicker.DragHelper {

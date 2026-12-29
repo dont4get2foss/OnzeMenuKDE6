@@ -63,7 +63,7 @@
       <default>true</default>
     </entry>
     <entry name="extraRunners" type="StringList">
-      <default>bookmarks,baloosearch</default>
+      <default>krunner_bookmarksrunner,baloosearch</default>
     </entry>
     <entry name="alignResultsToBottom" type="Bool">
       <default>true</default>
