@@ -23,6 +23,8 @@ import org.kde.plasma.components as PlasmaComponents3
 import org.kde.plasma.extras as PlasmaExtras
 import org.kde.kirigami as Kirigami
 
+import org.kde.plasma.private.kicker as Kicker
+
 PlasmaComponents3.ScrollView {
     id: itemMultiGrid
     anchors.fill: parent
@@ -52,6 +54,13 @@ PlasmaComponents3.ScrollView {
                 subGridAt(i).focus = false;
             }
         }
+    }
+
+    // Scrolls the outer view by a wheel angle delta, at the same speed as Plasma's ScrollView.
+    function scrollByWheel(delta) {
+        var step = Application.styleHints.wheelScrollLines * 20;
+        var maxY = Math.max(0, flickable.contentHeight - flickable.height);
+        flickable.contentY = Math.max(0, Math.min(maxY, flickable.contentY - delta.y / 120 * step));
     }
 
     function subGridAt(index) {
@@ -221,6 +230,14 @@ PlasmaComponents3.ScrollView {
                                 itemMultiGrid.keyNavDown();
                             }
                         }
+                    }
+
+                    // Each nested grid sits in a ScrollView whose WheelHandler would swallow wheel
+                    // events without scrolling anything, so catch them and scroll the outer view.
+                    Kicker.WheelInterceptor {
+                        anchors.fill: gridView
+                        z: 1
+                        onWheelMoved: delta => itemMultiGrid.scrollByWheel(delta)
                     }
                 }
             }
