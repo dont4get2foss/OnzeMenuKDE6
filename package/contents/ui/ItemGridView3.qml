@@ -359,7 +359,7 @@ FocusScope {
                     }
                 }
 
-                onItemContainsMouseChanged: {
+                onItemContainsMouseChanged: containsMouse => {
                     if (!containsMouse) {
                         if (!actionMenu.opened) {
                             gridView.currentIndex = -1;
@@ -446,12 +446,13 @@ FocusScope {
                 updatePositionProperties(mouse.x, mouse.y);
 
                 if (gridView.currentItem && gridView.currentItem == pressedItem) {
+                    var activatedIndex = pressedItem.itemIndex;
                     if ("trigger" in gridView.model) {
-                        gridView.model.trigger(pressedItem.itemIndex, "", null);
+                        gridView.model.trigger(activatedIndex, "", null);
                         root.toggle();
                     }
 
-                    itemGrid.itemActivated(pressedItem.itemIndex, "", null);
+                    itemGrid.itemActivated(activatedIndex, "", null);
                 } else if (!dragHelper.dragging && !pressedItem && mouse.button == Qt.LeftButton) {
                     root.toggle();
                 }
