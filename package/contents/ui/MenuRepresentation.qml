@@ -168,7 +168,7 @@ PlasmaCore.Dialog {
         } else if (Plasmoid.location === PlasmaCore.Types.LeftEdge) {
             vertMidPoint = screen.y + (screen.height / 2);
             appletTopLeft = appletItem.mapToGlobal(0, 0);
-            x = appletItem.width + panelSvg.margins.right + offset;
+            x = screenGeom.x + appletItem.width + panelSvg.margins.right + offset;
             y = (appletTopLeft.y < vertMidPoint) ? screen.y + offset : (screen.y + screen.height) - height - offset;
         } else if (Plasmoid.location === PlasmaCore.Types.RightEdge) {
             vertMidPoint = screen.y + (screen.height / 2);
