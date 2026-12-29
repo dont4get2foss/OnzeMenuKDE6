@@ -165,6 +165,6 @@ Item {
     }
 
     Component.onCompleted: {
-        dashWindow = menuComponent.createObject(root);
+        dashWindow = menuComponent.createObject(root, { appletItem: root });
     }
 }

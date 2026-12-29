@@ -64,6 +64,9 @@ PlasmaCore.Dialog {
 
     property bool mainViewVisible: !searching && !readySearch
 
+    // The panel button this menu belongs to. A Dialog is a window, so it has no "parent" item to use.
+    property Item appletItem
+
     onVisibleChanged: {
         reset()
         if (visible) {
@@ -154,22 +157,22 @@ PlasmaCore.Dialog {
             y = screen.y + screen.height - height - offset - panelSvg.margins.top;
         } else if (Plasmoid.location === PlasmaCore.Types.BottomEdge) {
             horizMidPoint = screen.x + (screen.width / 2);
-            appletTopLeft = parent.mapToGlobal(0, 0);
+            appletTopLeft = appletItem.mapToGlobal(0, 0);
             x = (appletTopLeft.x < horizMidPoint) ? screen.x + offset : (screen.x + screen.width) - width - offset;
             y = screen.y + screen.height - height - offset - panelSvg.margins.top;
         } else if (Plasmoid.location === PlasmaCore.Types.TopEdge) {
             horizMidPoint = screen.x + (screen.width / 2);
-            var appletBottomLeft = parent.mapToGlobal(0, parent.height);
+            var appletBottomLeft = appletItem.mapToGlobal(0, appletItem.height);
             x = (appletBottomLeft.x < horizMidPoint) ? screen.x + offset : (screen.x + screen.width) - width - offset;
-            y = screen.y + parent.height + panelSvg.margins.bottom + offset;
+            y = screen.y + appletItem.height + panelSvg.margins.bottom + offset;
         } else if (Plasmoid.location === PlasmaCore.Types.LeftEdge) {
             vertMidPoint = screen.y + (screen.height / 2);
-            appletTopLeft = parent.mapToGlobal(0, 0);
-            x = parent.width + panelSvg.margins.right + offset;
+            appletTopLeft = appletItem.mapToGlobal(0, 0);
+            x = appletItem.width + panelSvg.margins.right + offset;
             y = (appletTopLeft.y < vertMidPoint) ? screen.y + offset : (screen.y + screen.height) - height - offset;
         } else if (Plasmoid.location === PlasmaCore.Types.RightEdge) {
             vertMidPoint = screen.y + (screen.height / 2);
-            appletTopLeft = parent.mapToGlobal(0, 0);
+            appletTopLeft = appletItem.mapToGlobal(0, 0);
             x = appletTopLeft.x - panelSvg.margins.left - offset - width;
             y = (appletTopLeft.y < vertMidPoint) ? screen.y + offset : (screen.y + screen.height) - height - offset;
         }
