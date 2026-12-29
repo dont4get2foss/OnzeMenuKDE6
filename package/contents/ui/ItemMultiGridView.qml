@@ -170,7 +170,9 @@ PlasmaComponents3.ScrollView {
                         height: section.visibleBottom - section.visibleTop
                         viewportOffset: section.visibleTop
 
-                        cellWidth:  isSquare ? root.tileSide : aCellWidth
+                        // The PC3 ScrollBar takes width from the view (PC2's overlaid it),
+                        // so shrink full-width rows by the scrollbar's width.
+                        cellWidth:  isSquare ? root.tileSide : aCellWidth - (itemMultiGrid.width - flickable.width)
                         cellHeight: isSquare ? root.tileSide : aCellHeight
                         iconSize: root.iconSize
                         square: isSquare
