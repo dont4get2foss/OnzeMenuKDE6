@@ -30,8 +30,8 @@
         "Name[pt-br]": "OnzeMenu 11",
         "Name[tr]": "OnzeMenu 11",
         "Name[uk]": "OnzeMenu 11",
-        "Version": "2.0",
-        "Website": "https://github.com/adhec/OnzeMenuKDE"
+        "Version": "1.00",
+        "Website": "https://github.com/dont4get2foss/OnzeMenuKDE6"
     },
     "X-Plasma-API-Minimum-Version": "6.0",
     "X-Plasma-Provides": [
