@@ -1,3 +1,6 @@
+// Modified by dont4get2foss in December 2026: ported to Plasma 6 / Qt 6, with fixes.
+// See package/MODIFICATIONS and the git history for details.
+
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls

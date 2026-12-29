@@ -1,0 +1,40 @@
+OnzeMenu 11 for Plasma 6: modification notice
+==============================================
+
+This package is a modified version of Onze Menu by adhec
+(https://github.com/adhec/OnzeMenuKDE), itself based on KDE's Kicker launcher.
+It is distributed under the GNU General Public License, version 2 or (at your
+option) any later version; see COPYING. The original copyright notices are kept
+in each file.
+
+Modified by dont4get2foss, December 2026
+(https://github.com/dont4get2foss/OnzeMenuKDE6). Most changes were written with
+the Claude Code AI assistant, under the maintainer's direction. The git history
+of that repository records every change with its date.
+
+Changes made in December 2026
+-----------------------------
+Ported from Plasma 5 / Qt 5 to Plasma 6 / Qt 6, and fixed behaviour that broke
+under Plasma 6:
+
+- metadata.json: replaces metadata.desktop (the Plasma 6 metadata format); version
+  1.00, website of this fork.
+- metadata.desktop: removed (replaced by metadata.json).
+- contents/ui/ItemListDelegate.qml: removed (unused).
+- contents/config/main.xml: default extra search runner renamed to its Plasma 6
+  id (krunner_bookmarksrunner).
+- contents/ui/main.qml: Plasma 6 APIs; explicit KRunner runner list; exposes the
+  applet configuration to Kicker so hidden applications work.
+- contents/ui/MenuRepresentation.qml: Plasma 6 APIs; popup position fixes.
+- contents/ui/CompactRepresentation.qml: Plasma 6 APIs; passes the panel button
+  to the popup.
+- contents/ui/ItemGridView.qml, contents/ui/ItemGridView3.qml: Plasma 6 APIs;
+  hover highlight, launching and drag-to-reorder fixes.
+- contents/ui/ItemMultiGridView.qml: Plasma 6 APIs; wheel scrolling, scrollbar
+  width, and hiding empty search sections.
+- contents/ui/ItemGridDelegate.qml, ItemGridDelegate2.qml, ItemGridDelegate3.qml,
+  ActionMenu.qml, AToolButton.qml, ConfigGeneral.qml: ported to Plasma 6 APIs.
+- contents/ui/Footer.qml, contents/ui/Clock.qml: replaced data engines removed
+  in Plasma 6.
+- contents/ui/code/tools.js: activities API change in Plasma 6.
+- translate/merge.sh: reads metadata.json.

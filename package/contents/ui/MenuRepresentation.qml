@@ -17,6 +17,8 @@
  *   Free Software Foundation, Inc.,                                       *
  *   51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA .        *
  ***************************************************************************/
+// Modified by dont4get2foss in December 2026: ported to Plasma 6 / Qt 6, with fixes.
+// See package/MODIFICATIONS and the git history for details.
 
 import QtQuick
 import QtQuick.Layouts

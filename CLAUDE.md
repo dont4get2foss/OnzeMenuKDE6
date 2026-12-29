@@ -44,6 +44,9 @@ pure QML/JS with no build step: the plasmoid package is `package/`, and its plug
 - Install or update with `.claude/scripts/oz-install.sh`. It checks that the installed copy
   matches `package/`. Running panels only pick up changes after a Plasma restart
   (`plasmashell --replace &`). Leave the restart to the user unless they ask for it.
+- GPL-2 §2a: every upstream file changed in `package/` carries a "Modified by dont4get2foss …" comment
+  under its copyright header, and `package/MODIFICATIONS` lists the changes. When you change an
+  upstream file for the first time, add the comment and a line to `MODIFICATIONS`.
 - Commits: one logical change each. Use a short imperative subject, and a body that explains the
   cause, not just the change.
 - `.gitignore` ignores `build*`, `test*` and `check*` **at any depth**, so new files with those
