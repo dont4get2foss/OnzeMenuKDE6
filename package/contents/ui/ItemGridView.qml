@@ -52,6 +52,12 @@ FocusScope {
     property alias iconSize: gridView.iconSize
 
     property alias interactive: gridView.interactive
+
+    // When >= 0, the parent view owns scrolling: this item is sized to the visible part of the
+    // grid and the grid shows its content from this offset, so only on-screen rows get delegates.
+    property real viewportOffset: -1
+
+    onViewportOffsetChanged: enforceViewport()
     property int horizontalScrollBarPolicy: PlasmaComponents3.ScrollBar.AlwaysOff
     property int verticalScrollBarPolicy: PlasmaComponents3.ScrollBar.AsNeeded
 
@@ -100,6 +106,16 @@ FocusScope {
                                     count - 1);
 
             focus = true;
+        }
+    }
+
+    function enforceViewport() {
+        if (viewportOffset < 0) {
+            return;
+        }
+        var wanted = gridView.originY + viewportOffset;
+        if (Math.abs(gridView.contentY - wanted) > 0.5) {
+            gridView.contentY = wanted;
         }
     }
 
@@ -213,6 +229,9 @@ FocusScope {
             GridView {
                 id: gridView
 
+                // The outer view already limits this grid to its on-screen rows, plus its own margin.
+                cacheBuffer: itemGrid.viewportOffset >= 0 ? 0 : 320
+
                 signal itemContainsMouseChanged(bool containsMouse)
 
                 property bool usesPlasmaTheme: false
@@ -315,6 +334,10 @@ FocusScope {
                     resetAnimationDurationTimer.start();
                 }
 
+                // Model resets and current-item tracking can move the view; keep it on the managed offset.
+                onContentYChanged: itemGrid.enforceViewport()
+                onOriginYChanged: itemGrid.enforceViewport()
+
                 onModelChanged: {
                     currentIndex = -1;
                 }
@@ -343,7 +366,9 @@ FocusScope {
                     if (itemGrid.currentRow() !== 0) {
                         event.accepted = true;
                         moveCurrentIndexUp();
-                        positionViewAtIndex(currentIndex, GridView.Contain);
+                        if (itemGrid.viewportOffset < 0) {
+                            positionViewAtIndex(currentIndex, GridView.Contain);
+                        }
                     } else {
                         itemGrid.keyNavUp();
                     }
@@ -357,7 +382,9 @@ FocusScope {
                         var columns = Math.floor(width / cellWidth);
                         var newIndex = currentIndex + columns;
                         currentIndex = Math.min(newIndex, count - 1);
-                        positionViewAtIndex(currentIndex, GridView.Contain);
+                        if (itemGrid.viewportOffset < 0) {
+                            positionViewAtIndex(currentIndex, GridView.Contain);
+                        }
                     } else {
                         itemGrid.keyNavDown();
                     }

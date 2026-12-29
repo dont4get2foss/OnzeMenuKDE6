@@ -45,6 +45,9 @@ PlasmaComponents3.ScrollView {
 
     readonly property Flickable flickableItem: flickable
 
+    // Rows within this distance outside the viewport are built ahead of time for smooth scrolling.
+    readonly property real windowMargin: flickable.height / 2
+
     PlasmaComponents3.ScrollBar.vertical.policy: PlasmaComponents3.ScrollBar.AsNeeded
     PlasmaComponents3.ScrollBar.horizontal.policy: PlasmaComponents3.ScrollBar.AlwaysOff
 
@@ -109,9 +112,23 @@ PlasmaComponents3.ScrollView {
                 id: repeater
 
                 delegate: Item {
+                    id: section
+
+                    // The section keeps its full height so the outer view lays out and scrolls as
+                    // before, but its grid only covers the rows that are inside the viewport.
+                    readonly property real gridTop: gridViewLabel.height + Kirigami.Units.smallSpacing
+                    readonly property int columns: Math.max(1, Math.floor(width / gridView.cellWidth))
+                    readonly property real gridFullHeight: Math.ceil(gridView.count / columns) * gridView.cellHeight
+                    // New sections start at y 0 until the Column places them, which would make them all
+                    // look visible and build every delegate; only the first section really is at 0.
+                    readonly property bool placed: index === 0 || y > 0
+                    readonly property real visibleTop: Math.min(gridFullHeight, Math.max(0, flickable.contentY - itemMultiGrid.windowMargin - y - gridTop))
+                    readonly property real visibleBottom: section.placed
+                        ? Math.min(gridFullHeight, Math.max(0, flickable.contentY + flickable.height + itemMultiGrid.windowMargin - y - gridTop))
+                        : visibleTop
+
                     width: itemColumn.width
-                    height:  gridViewLabel.height + gridView.height + (index == repeater.count - 1 ? 0 : Kirigami.Units.smallSpacing)
-                    //visible:  gridView.count > 0
+                    height: gridViewLabel.height + gridFullHeight + (index == repeater.count - 1 ? 0 : Kirigami.Units.smallSpacing)
 
                     property Item itemGrid: gridView
 
@@ -148,14 +165,10 @@ PlasmaComponents3.ScrollView {
                     ItemGridView {
                         id: gridView
 
-                        anchors {
-                            top: gridViewLabel.bottom
-                            topMargin: Kirigami.Units.smallSpacing
-                        }
-
+                        y: section.gridTop + section.visibleTop
                         width: parent.width
-                        //height: Math.ceil(count / Math.floor(width / root.tileSide)) * root.tileSide
-                        height: gridView.count ? gridView.count * aCellHeight : 0
+                        height: section.visibleBottom - section.visibleTop
+                        viewportOffset: section.visibleTop
 
                         cellWidth:  isSquare ? root.tileSide : aCellWidth
                         cellHeight: isSquare ? root.tileSide : aCellHeight
