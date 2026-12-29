@@ -97,6 +97,9 @@ plasma-workspace `applets/kicker/` (not plasma-desktop); Kicker's QML lives in p
   and delegates only move on the next frame. Call `gridView.forceLayout()` right after `moveRow`.
   Otherwise fast Wayland drag events hit-test stale positions and bounce the item back and forth,
   which froze plasmashell for seconds.
+- The PC3 `ScrollBar` takes width away from its view (PC2's drew over the content). Anything sized
+  from the ScrollView's width must subtract the scrollbar, or full-width rows are clipped and
+  `floor(width / cellWidth)` becomes 0 columns, which breaks keyboard navigation.
 - The DropArea in the grids is `org.kde.draganddrop`'s (`dragEnter/dragMove/dragLeave/drop`);
   drags start through `Kicker.DragHelper`, and `kicker.dragSource` tracks the item being dragged.
 - `PlasmaExtras.Menu`'s `status` values are Opening=0, Open=1, Closing=2, Closed=3. Its items are
@@ -108,6 +111,4 @@ plasma-workspace `applets/kicker/` (not plasma-desktop); Kicker's QML lives in p
 
 - With the menu on the desktop rather than a panel, the fallback position in `popupPosition()`
   ignores the screen offset on non-primary screens.
-- In synthetic tests, arrow keys in search results jump to the wrong section, and Up doesn't
-  return. Old and new code behave the same, and it's unverified with a real keyboard.
 - Top, left and right panel edges have never been checked in a live Plasma session.
