@@ -30,6 +30,11 @@ import org.kde.plasma.private.kicker as Kicker
 PlasmoidItem {
     id: kicker
 
+    // Kicker's C++ reads and writes the hiddenApplications setting through the "configuration"
+    // property of its appletInterface (this item). Plasma 5's plasmoid object had one; a Plasma 6
+    // PlasmoidItem doesn't, which silently disabled "Hide Application" and hiding itself.
+    readonly property QtObject configuration: Plasmoid.configuration
+
     anchors.fill: parent
 
     signal reset

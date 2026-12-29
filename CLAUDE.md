@@ -87,6 +87,9 @@ plasma-workspace `applets/kicker/` (not plasma-desktop); Kicker's QML lives in p
   `/usr/share/krunner/dbusplugins/*.desktop`.
 - `RunnerModel` also lost `deleteWhenEmpty`: runners without matches keep an empty section.
   ItemMultiGridView hides those, and its key navigation skips them (`nonEmptySubGrid()`).
+- Kicker's C++ reads `hiddenApplications` via `appletInterface.configuration`. A PlasmoidItem has
+  no such property, so `main.qml` declares `configuration: Plasmoid.configuration` on it; without
+  it "Hide Application" vanishes and hidden apps reappear.
 - Kicker's activities consumer lost `runningActivities`. `tools.js` falls back to `activities`.
 - Qt 6 no longer injects signal parameters; declare them (`onFooChanged: value => { ... }`).
 - Launching an item closes the menu, which can null `pressedItem` mid-handler. Read what you
