@@ -269,6 +269,9 @@ FocusScope {
 
                     PlasmaExtras.Highlight {
                         visible: gridView.currentItem && !isDropPlaceHolder
+                        // Plasma 5's PlasmaComponents.Highlight forced this on. Nested in this Item, the
+                        // Plasma 6 one can't see the view, so it would draw the transparent "normal" frame.
+                        hovered: true
 
                         anchors.fill: parent
                     }
