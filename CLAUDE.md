@@ -81,9 +81,12 @@ plasma-workspace `applets/kicker/` (not plasma-desktop); Kicker's QML lives in p
 - The PC3 `ScrollView` adds a `Kirigami.WheelHandler` that swallows wheel events in nested views.
   ItemMultiGridView puts a `Kicker.WheelInterceptor` over each inner grid and scrolls the outer
   Flickable itself.
-- `RunnerModel` with an empty `runners` list returns nothing (Plasma 5 used all runners), so the
-  list is set explicitly in `main.qml`. Runner ids are `krunner_*`; Plasma 5's "bookmarks" is now
-  `krunner_bookmarksrunner`.
+- `RunnerModel` with an empty `runners` list returns nothing (Plasma 5 used every enabled runner),
+  so `main.qml` lists every standard runner; RunnerModel drops ones the user disabled or that
+  aren't installed. Ids: `ls /usr/lib/qt6/plugins/kf6/krunner/` and `X-KDE-PluginInfo-Name` in
+  `/usr/share/krunner/dbusplugins/*.desktop`.
+- `RunnerModel` also lost `deleteWhenEmpty`: runners without matches keep an empty section.
+  ItemMultiGridView hides those, and its key navigation skips them (`nonEmptySubGrid()`).
 - Kicker's activities consumer lost `runningActivities`. `tools.js` falls back to `activities`.
 - Qt 6 no longer injects signal parameters; declare them (`onFooChanged: value => { ... }`).
 - Launching an item closes the menu, which can null `pressedItem` mid-handler. Read what you

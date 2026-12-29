@@ -92,24 +92,40 @@ PlasmoidItem {
         appletInterface: kicker
         favoritesModel: rootModel.favoritesModel
         mergeResults: false
-        // Plasma 6 no longer falls back to "all runners" for an empty list, so name them explicitly
-        // (same default set as the stock Kicker launcher).
-        runners: {
-            const results = ["krunner_services",
-                             "krunner_systemsettings",
-                             "krunner_sessions",
-                             "krunner_powerdevil",
-                             "calculator",
-                             "unitconverter"];
-
-            if (Plasmoid.configuration.useExtraRunners) {
-                // "bookmarks" is the Plasma 5 id that may still be stored in existing configs.
-                const extra = Plasmoid.configuration.extraRunners.map(id => id === "bookmarks" ? "krunner_bookmarksrunner" : id);
-                results.push(...extra);
-            }
-
-            return results;
-        }
+        // Plasma 5's OnzeMenu searched every runner enabled in KRunner's settings (its "extra
+        // runners" option was hidden). Plasma 6 returns nothing for an empty list, so name every
+        // standard runner, in Plasma 5's section order; RunnerModel drops the ones the user has
+        // disabled in System Settings > Search > Plasma Search, and ids that aren't installed.
+        runners: ["krunner_services",
+                  "krunner_systemsettings",
+                  "krunner_sessions",
+                  "krunner_placesrunner",
+                  "krunner_powerdevil",
+                  "calculator",
+                  "unitconverter",
+                  "krunner_shell",
+                  "krunner_bookmarksrunner",
+                  "krunner_recentdocuments",
+                  "locations",
+                  "krunner_webshortcuts",
+                  "windows",
+                  "org.kde.activities2",
+                  "browsertabs",
+                  "browserhistory",
+                  "krunner_katesessions",
+                  "krunner_konsoleprofiles",
+                  "krunner_kill",
+                  "krunner_charrunner",
+                  "krunner_colors",
+                  "krunner_dictionary",
+                  "krunner_spellcheck",
+                  "krunner_keys",
+                  "krunner_kwin",
+                  "krunner_plasma-desktop",
+                  "helprunner",
+                  "org.kde.datetime",
+                  "baloosearch",
+                  "krunner_appstream"]
     }
 
     Kicker.DragHelper {
