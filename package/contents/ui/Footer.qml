@@ -1,57 +1,49 @@
-import QtQuick 2.4
-import QtQuick.Layouts 1.1
-import QtQuick.Controls 2.12
+import QtQuick
+import QtQuick.Layouts
+import QtQuick.Controls
+import QtCore
+import Qt5Compat.GraphicalEffects
 
-import org.kde.plasma.plasmoid 2.0
-import org.kde.plasma.core 2.0 as PlasmaCore
-import org.kde.plasma.components 2.0 as PlasmaComponents
-
-import org.kde.plasma.extras 2.0 as PlasmaExtras
-
-import org.kde.plasma.private.kicker 0.1 as Kicker
-import org.kde.kcoreaddons 1.0 as KCoreAddons // kuser
-import org.kde.plasma.private.shell 2.0
-
-import org.kde.kwindowsystem 1.0
-import QtGraphicalEffects 1.0
-import org.kde.kquickcontrolsaddons 2.0
-
-import org.kde.plasma.components 3.0 as PlasmaComponents3
-import org.kde.plasma.private.quicklaunch 1.0
+import org.kde.plasma.plasmoid
+import org.kde.plasma.extras as PlasmaExtras
+import org.kde.plasma.components as PlasmaComponents3
+import org.kde.plasma.plasma5support as P5Support
+import org.kde.plasma.private.sessions as Sessions
+import org.kde.coreaddons as KCoreAddons // kuser
+import org.kde.kirigami as Kirigami
 
 
 
-RowLayout{
+RowLayout {
 
-    spacing: PlasmaCore.Units.largeSpacing
+    spacing: Kirigami.Units.largeSpacing
 
-    KCoreAddons.KUser {   id: kuser  }
-    Logic {   id: logic }
+    KCoreAddons.KUser { id: kuser }
 
-    PlasmaCore.DataSource {
-        id: pmEngine
-        engine: "powermanagement"
-        connectedSources: ["PowerDevil", "Sleep States"]
-        function performOperation(what) {
-            var service = serviceForSource("PowerDevil")
-            var operation = service.operationDescription(what)
-            service.startOperationCall(operation)
+    Sessions.SessionManagement { id: sessionManagement }
+
+    // Runs a shell command without keeping a reference to it.
+    P5Support.DataSource {
+        id: executable
+        engine: "executable"
+        connectedSources: []
+        onNewData: sourceName => disconnectSource(sourceName)
+
+        function exec(cmd) {
+            connectSource(cmd);
         }
     }
 
-    Image {
+    Kirigami.Icon {
         id: iconUser
         source: kuser.faceIconUrl.toString() || "user-identity"
-        cache: false
-        visible: source !== ""
-        sourceSize.height: parent.height * 0.9
-        sourceSize.width:  parent.height * 0.9
-        fillMode: Image.PreserveAspectFit
+        Layout.preferredHeight: parent.height * 0.9
+        Layout.preferredWidth: Layout.preferredHeight
         Layout.alignment: Qt.AlignVCenter
 
         // Crop the avatar to fit in a circle, like the lock and login screens
         // but don't on software rendering where this won't render
-        layer.enabled:true // iconUser.GraphicsInfo.api !== GraphicsInfo.Software
+        layer.enabled: iconUser.GraphicsInfo.api !== GraphicsInfo.Software
         layer.effect: OpacityMask {
             // this Rectangle is a circle due to radius size
             maskSource: Rectangle {
@@ -63,23 +55,21 @@ RowLayout{
         }
     }
 
-
     PlasmaExtras.Heading {
         wrapMode: Text.NoWrap
-        color: theme.textColor
+        color: Kirigami.Theme.textColor
         level: 3
         font.bold: true
-        //font.weight: Font.Bold
-        text: qsTr(kuser.fullName)
+        text: kuser.fullName
     }
 
-    Item{
+    Item {
         Layout.fillWidth: true
     }
 
     PlasmaComponents3.ToolButton {
-        icon.name:  "user-home"
-        onClicked: logic.openUrl("file:///usr/share/applications/org.kde.dolphin.desktop")
+        icon.name: "user-home"
+        onClicked: Qt.openUrlExternally(StandardPaths.writableLocation(StandardPaths.HomeLocation))
         ToolTip.delay: 1000
         ToolTip.timeout: 1000
         ToolTip.visible: hovered
@@ -87,8 +77,8 @@ RowLayout{
     }
 
     PlasmaComponents3.ToolButton {
-        icon.name:  "configure"
-        onClicked: logic.openUrl("file:///usr/share/applications/systemsettings.desktop")
+        icon.name: "configure"
+        onClicked: executable.exec("systemsettings")
         ToolTip.delay: 1000
         ToolTip.timeout: 1000
         ToolTip.visible: hovered
@@ -96,19 +86,18 @@ RowLayout{
     }
 
     PlasmaComponents3.ToolButton {
-        icon.name:   "system-lock-screen"
-        onClicked: pmEngine.performOperation("lockScreen")
+        icon.name: "system-lock-screen"
+        onClicked: sessionManagement.lock()
         ToolTip.delay: 1000
         ToolTip.timeout: 1000
         ToolTip.visible: hovered
         ToolTip.text: i18n("Lock Screen")
-        visible: pmEngine.data["Sleep States"]["LockScreen"]
+        visible: sessionManagement.canLock
     }
 
     PlasmaComponents3.ToolButton {
-        icon.name:  "system-shutdown"
-        onClicked: pmEngine.performOperation("requestShutDown")
-        //Layout.rightMargin: 10
+        icon.name: "system-shutdown"
+        onClicked: sessionManagement.requestShutdown()
         ToolTip.delay: 1000
         ToolTip.timeout: 1000
         ToolTip.visible: hovered

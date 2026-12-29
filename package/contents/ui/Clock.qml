@@ -17,42 +17,48 @@
  *   51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
  */
 
-import QtQuick 2.8
-import QtQuick.Layouts 1.1
-import QtQuick.Controls 1.0
-import org.kde.plasma.core 2.0
+import QtQuick
+import QtQuick.Layouts
+
+import org.kde.plasma.components as PlasmaComponents3
+import org.kde.kirigami as Kirigami
 
 ColumnLayout {
+    id: clock
+
     readonly property bool softwareRendering: GraphicsInfo.api === GraphicsInfo.Software
+    property date currentDateTime: new Date()
+
     Layout.fillWidth: true
 
-    Item{
+    Item {
         Layout.fillHeight: true
     }
-    Label {
-        text: Qt.formatTime(timeSource.data["Local"]["DateTime"])
-        color: ColorScope.textColor
-        style: softwareRendering ? Text.Outline : Text.Normal
-        styleColor: softwareRendering ? ColorScope.backgroundColor : "transparent" //no outline, doesn't matter
+    PlasmaComponents3.Label {
+        text: Qt.formatTime(clock.currentDateTime)
+        color: Kirigami.Theme.textColor
+        style: clock.softwareRendering ? Text.Outline : Text.Normal
+        styleColor: clock.softwareRendering ? Kirigami.Theme.backgroundColor : "transparent" //no outline, doesn't matter
         font.pointSize: 24
         Layout.alignment: Qt.AlignHCenter
-
     }
-    Label {
-        text: Qt.formatDate(timeSource.data["Local"]["DateTime"], Qt.DefaultLocaleLongDate)
-        color: ColorScope.textColor
-        style: softwareRendering ? Text.Outline : Text.Normal
-        styleColor: softwareRendering ? ColorScope.backgroundColor : "transparent" //no outline, doesn't matter
+    PlasmaComponents3.Label {
+        text: clock.currentDateTime.toLocaleDateString(Qt.locale(), Locale.LongFormat)
+        color: Kirigami.Theme.textColor
+        style: clock.softwareRendering ? Text.Outline : Text.Normal
+        styleColor: clock.softwareRendering ? Kirigami.Theme.backgroundColor : "transparent" //no outline, doesn't matter
         font.pointSize: 11
         Layout.alignment: Qt.AlignHCenter
     }
-    Item{
+    Item {
         Layout.fillHeight: true
     }
-    DataSource {
-        id: timeSource
-        engine: "time"
-        connectedSources: ["Local"]
+    Timer {
+        // Only tick while the clock is actually shown.
+        running: clock.visible
+        repeat: true
+        triggeredOnStart: true
         interval: 1000
+        onTriggered: clock.currentDateTime = new Date()
     }
 }
