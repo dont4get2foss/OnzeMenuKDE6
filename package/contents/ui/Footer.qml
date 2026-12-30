@@ -100,7 +100,7 @@ RowLayout {
 
     PlasmaComponents3.ToolButton {
         icon.name: "system-shutdown"
-        onClicked: sessionManagement.requestShutdown()
+        onClicked: sessionManagement.requestLogoutPrompt()
         ToolTip.delay: 1000
         ToolTip.timeout: 1000
         ToolTip.visible: hovered
