@@ -128,6 +128,14 @@ msgid "Pull Up Animation"
 msgstr ""
 
 #: ../contents/ui/ConfigGeneral.qml
+msgid "Leave button"
+msgstr "Кнопка «Вийти»"
+
+#: ../contents/ui/ConfigGeneral.qml
+msgid "Shut down without asking when logout confirmation is off"
+msgstr "Вимикати комп'ютер без запиту, якщо підтвердження виходу з системи вимкнено"
+
+#: ../contents/ui/ConfigGeneral.qml
 msgid "Size of icons"
 msgstr "Розмір піктограм"
 

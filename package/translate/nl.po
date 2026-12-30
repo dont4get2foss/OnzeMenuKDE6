@@ -129,6 +129,14 @@ msgid "Pull Up Animation"
 msgstr ""
 
 #: ../contents/ui/ConfigGeneral.qml
+msgid "Leave button"
+msgstr "Knop Verlaten"
+
+#: ../contents/ui/ConfigGeneral.qml
+msgid "Shut down without asking when logout confirmation is off"
+msgstr "Zonder te vragen afsluiten als bevestiging bij afmelden uit staat"
+
+#: ../contents/ui/ConfigGeneral.qml
 msgid "Size of icons"
 msgstr "Pictogramgrootte"
 

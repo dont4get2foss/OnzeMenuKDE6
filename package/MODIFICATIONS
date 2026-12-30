@@ -56,4 +56,6 @@ Enhancements (enhancements branch, December 2026)
 - contents/ui/Footer.qml, contents/config/main.xml, contents/ui/ConfigGeneral.qml:
   the Leave button always shows every leave option; a setting restores the
   Plasma 5 behaviour of shutting down without asking when logout confirmation is
-  off.
+  off. Its two settings strings are translated in every catalog (translate/*.po,
+  template.pot, ReadMe.md), and contents/locale/*/LC_MESSAGES/*.mo are rebuilt
+  from them.

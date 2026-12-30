@@ -128,6 +128,14 @@ msgid "Pull Up Animation"
 msgstr ""
 
 #: ../contents/ui/ConfigGeneral.qml
+msgid "Leave button"
+msgstr "离开按钮"
+
+#: ../contents/ui/ConfigGeneral.qml
+msgid "Shut down without asking when logout confirmation is off"
+msgstr "关闭注销确认时，不询问直接关机"
+
+#: ../contents/ui/ConfigGeneral.qml
 msgid "Size of icons"
 msgstr "图标大小"
 

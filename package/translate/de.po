@@ -127,6 +127,14 @@ msgid "Pull Up Animation"
 msgstr ""
 
 #: ../contents/ui/ConfigGeneral.qml
+msgid "Leave button"
+msgstr "Schaltfläche „Herunterfahren“"
+
+#: ../contents/ui/ConfigGeneral.qml
+msgid "Shut down without asking when logout confirmation is off"
+msgstr "Ohne Nachfrage herunterfahren, wenn die Abmeldebestätigung ausgeschaltet ist"
+
+#: ../contents/ui/ConfigGeneral.qml
 msgid "Size of icons"
 msgstr "Größe der Symbole"
 

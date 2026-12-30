@@ -129,6 +129,14 @@ msgid "Pull Up Animation"
 msgstr ""
 
 #: ../contents/ui/ConfigGeneral.qml
+msgid "Leave button"
+msgstr "떠나기 버튼"
+
+#: ../contents/ui/ConfigGeneral.qml
+msgid "Shut down without asking when logout confirmation is off"
+msgstr "로그아웃 확인이 꺼져 있으면 묻지 않고 시스템 종료"
+
+#: ../contents/ui/ConfigGeneral.qml
 msgid "Size of icons"
 msgstr "아이콘 크기"
 

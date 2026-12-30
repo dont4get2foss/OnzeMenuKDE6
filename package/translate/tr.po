@@ -129,6 +129,14 @@ msgid "Pull Up Animation"
 msgstr ""
 
 #: ../contents/ui/ConfigGeneral.qml
+msgid "Leave button"
+msgstr "Çıkış düğmesi"
+
+#: ../contents/ui/ConfigGeneral.qml
+msgid "Shut down without asking when logout confirmation is off"
+msgstr "Oturum kapatma onayı kapalıyken sormadan bilgisayarı kapat"
+
+#: ../contents/ui/ConfigGeneral.qml
 msgid "Size of icons"
 msgstr ""
 
