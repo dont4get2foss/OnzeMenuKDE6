@@ -37,7 +37,7 @@ under Plasma 6:
   ActionMenu.qml, AToolButton.qml, ConfigGeneral.qml: ported to Plasma 6 APIs.
 - contents/ui/Footer.qml, contents/ui/Clock.qml: replaced data engines removed
   in Plasma 6; the Leave button offers every option (sleep, restart, shut down,
-  log out) again.
+  log out) again, or shuts down without asking when logout confirmation is off.
 - contents/ui/code/tools.js: activities API change in Plasma 6.
 - translate/merge.sh: reads metadata.json.
 

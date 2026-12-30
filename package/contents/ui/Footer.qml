@@ -37,6 +37,29 @@ RowLayout {
         }
     }
 
+    // Leave: like Plasma 5, prompt with every option (sleep, restart, shut down, log out), or
+    // shut down straight away if the user turned logout confirmation off. Plasma 6's
+    // requestShutdown() prompts with Shut Down only, so read the setting SessionManagement uses
+    // and choose the call here. If it can't be read, prompt.
+    P5Support.DataSource {
+        id: leaveAction
+        engine: "executable"
+        connectedSources: []
+        readonly property string readConfirmLogout:
+            "kreadconfig6 --file ksmserverrc --group General --key confirmLogout --default true"
+        onNewData: (sourceName, data) => {
+            disconnectSource(sourceName);
+            if (String(data["stdout"]).trim() === "false")
+                sessionManagement.requestShutdown(); // obeys the setting: no prompt
+            else
+                sessionManagement.requestLogoutPrompt();
+        }
+
+        function trigger() {
+            connectSource(readConfirmLogout);
+        }
+    }
+
     Kirigami.Icon {
         id: iconUser
         source: kuser.faceIconUrl.toString() || "user-identity"
@@ -100,7 +123,7 @@ RowLayout {
 
     PlasmaComponents3.ToolButton {
         icon.name: "system-shutdown"
-        onClicked: sessionManagement.requestLogoutPrompt()
+        onClicked: leaveAction.trigger()
         ToolTip.delay: 1000
         ToolTip.timeout: 1000
         ToolTip.visible: hovered
