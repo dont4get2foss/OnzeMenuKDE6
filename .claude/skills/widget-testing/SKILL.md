@@ -17,6 +17,8 @@ All tooling lives in `.claude/scripts/` (see its header comments). Run from the 
   was an app, and clicking it launched it. Resolve the item under a point (`t.cellCenter`, the model's
   `count`) before clicking, even in isolation.
 - Lock/Shutdown are mocked by `oz-instrument.py` and only log `OZT MOCK ...`. Don't remove that.
+  Any new SessionManagement call the footer makes needs a mock there too.
+  `examples/leave-button.js` tests the Leave button with logout confirmation on and off.
 - Home/Settings/app launches in isolated runs still open real windows (Dolphin, System Settings,
   KCalc...). Before such a test, snapshot the window list with `oz-kwin.sh`. Afterwards, close only
   windows that weren't in the snapshot.
