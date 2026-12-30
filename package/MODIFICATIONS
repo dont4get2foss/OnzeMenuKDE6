@@ -50,3 +50,7 @@ Enhancements (enhancements branch, December 2026)
   screens that aren't the leftmost.
 - contents/ui/MenuRepresentation.qml: the search list's hide animation follows
   the system animation speed (it always took 250 ms, even with animations off).
+- contents/ui/Footer.qml, contents/config/main.xml, contents/ui/ConfigGeneral.qml:
+  the Leave button always shows every leave option; a setting restores the
+  Plasma 5 behaviour of shutting down without asking when logout confirmation is
+  off.

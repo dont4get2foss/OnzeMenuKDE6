@@ -54,6 +54,7 @@ KCM.SimpleKCM {
     property alias cfg_iconSmooth: iconSmooth.checked
 
     property alias cfg_pullupAnimation: pullupAnimation.checked
+    property alias cfg_leaveFollowsLogoutConfirmation: leaveFollowsLogoutConfirmation.checked
     property string cfg_defaultSize
     property string cfg_menuLabel: Plasmoid.configuration.menuLabel
     property alias cfg_textLabelFontsize: textLabelFontsize.value
@@ -258,6 +259,12 @@ KCM.SimpleKCM {
             Kirigami.FormData.label: i18n("Pull Up Animation")
         }
 
+
+        CheckBox {
+            id: leaveFollowsLogoutConfirmation
+            Kirigami.FormData.label: i18n("Leave button")
+            text: i18n("Shut down without asking when logout confirmation is off")
+        }
 
         ComboBox {
             id: defaultFormatCombo

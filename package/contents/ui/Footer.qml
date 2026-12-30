@@ -37,7 +37,8 @@ RowLayout {
         }
     }
 
-    // Leave: like Plasma 5, prompt with every option (sleep, restart, shut down, log out), or
+    // Leave: always prompt with every option (sleep, restart, shut down, log out). With the
+    // leaveFollowsLogoutConfirmation setting, behave like Plasma 5 instead: prompt, or
     // shut down straight away if the user turned logout confirmation off. Plasma 6's
     // requestShutdown() prompts with Shut Down only, so read the setting SessionManagement uses
     // and choose the call here. If it can't be read, prompt.
@@ -123,7 +124,12 @@ RowLayout {
 
     PlasmaComponents3.ToolButton {
         icon.name: "system-shutdown"
-        onClicked: leaveAction.trigger()
+        onClicked: {
+            if (Plasmoid.configuration.leaveFollowsLogoutConfirmation)
+                leaveAction.trigger();
+            else
+                sessionManagement.requestLogoutPrompt();
+        }
         ToolTip.delay: 1000
         ToolTip.timeout: 1000
         ToolTip.visible: hovered

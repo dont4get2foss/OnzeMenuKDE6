@@ -92,6 +92,10 @@
       <label>Are the favorites ported to use KActivitiesStats to allow per-activity favorites</label>
       <default>false</default>
     </entry>
+    <entry name="leaveFollowsLogoutConfirmation" type="Bool">
+      <label>Whether the Leave button shuts down without asking when logout confirmation is turned off (Plasma 5 behaviour), instead of always showing every leave option.</label>
+      <default>false</default>
+    </entry>
     <entry name="viewUser" type="Bool">
       <default>true</default>
     </entry>
