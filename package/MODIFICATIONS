@@ -26,8 +26,7 @@ under Plasma 6:
 - contents/ui/main.qml: Plasma 6 APIs; explicit KRunner runner list; exposes the
   applet configuration to Kicker so hidden applications work.
 - contents/ui/MenuRepresentation.qml: Plasma 6 APIs; popup position fixes; the
-  search list's hide animation follows the system animation speed; the Pinned
-  header reappears after More/Back with animations off.
+  Pinned header reappears after More/Back with animations off.
 - contents/ui/CompactRepresentation.qml: Plasma 6 APIs; passes the panel button
   to the popup.
 - contents/ui/ItemGridView.qml, contents/ui/ItemGridView3.qml: Plasma 6 APIs;
@@ -48,3 +47,5 @@ Enhancements (enhancements branch, December 2026)
   faster.
 - contents/ui/MenuRepresentation.qml: correct Default position for left panels on
   screens that aren't the leftmost.
+- contents/ui/MenuRepresentation.qml: the search list's hide animation follows
+  the system animation speed (it always took 250 ms, even with animations off).
