@@ -1,14 +1,15 @@
 # Translation of OnzeMenu in ru
 # Copyright (C) 2022
 # This file is distributed under the same license as the OnzeMenu package.
+# Modified by dont4get2foss in December 2026: ported to Plasma 6 / Qt 6, with fixes. See package/MODIFICATIONS and the git history for details.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 #, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: OnzeMenu\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-04-30 00:33-0300\n"
+"Report-Msgid-Bugs-To: https://github.com/dont4get2foss/OnzeMenuKDE6\n"
+"POT-Creation-Date: 2026-12-29 19:44-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,14 +17,6 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-
-#: ../metadata.desktop
-msgid "OnzeMenu 11"
-msgstr ""
-
-#: ../metadata.desktop
-msgid "A configurable launcher menu 11"
-msgstr "Настраиваемое меню запуска OnzeMenu 11"
 
 #: ../contents/config/config.qml
 msgid "General"
@@ -62,6 +55,25 @@ msgstr "Выбрать..."
 msgctxt "@item:inmenu Reset icon to default"
 msgid "Clear Icon"
 msgstr "Удалить значок"
+
+#: ../contents/ui/ConfigGeneral.qml
+msgctxt "@label:textbox"
+msgid "Text label"
+msgstr ""
+
+#: ../contents/ui/ConfigGeneral.qml
+msgctxt "@info:placeholder"
+msgid "Type here to add a text label"
+msgstr ""
+
+#: ../contents/ui/ConfigGeneral.qml
+msgctxt "@action:button"
+msgid "Reset menu label"
+msgstr ""
+
+#: ../contents/ui/ConfigGeneral.qml
+msgid "Text label fontsize"
+msgstr ""
 
 #: ../contents/ui/ConfigGeneral.qml
 msgid "Menu position"
@@ -178,3 +190,6 @@ msgstr "Назад"
 #: ../contents/ui/MenuRepresentation.qml
 msgid "More"
 msgstr "Еще"
+
+#~ msgid "A configurable launcher menu 11"
+#~ msgstr "Настраиваемое меню запуска OnzeMenu 11"

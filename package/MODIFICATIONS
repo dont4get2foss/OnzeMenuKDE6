@@ -39,4 +39,7 @@ under Plasma 6:
   in Plasma 6; the Leave button offers every option (sleep, restart, shut down,
   log out) again, or shuts down without asking when logout confirmation is off.
 - contents/ui/code/tools.js: activities API change in Plasma 6.
-- translate/merge.sh: reads metadata.json.
+- translate/merge.sh: reads metadata.json; adds this notice to the template.
+- translate/*.po, translate/template.pot, translate/ReadMe.md: regenerated with
+  merge.sh; the plugin name and description moved to metadata.json, and the
+  text label settings are now in the template.
