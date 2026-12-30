@@ -52,7 +52,8 @@ patch('Footer.qml', 'Sessions.SessionManagement { id: sessionManagement }',
       '        property bool canLock: realSessionManagement.canLock\n'
       '        property var realApi: realSessionManagement\n'
       '        function lock() { console.warn("OZT MOCK lock called") }\n'
-      '        function requestShutdown() { console.warn("OZT MOCK requestShutdown called") } }')
+      '        function requestShutdown() { console.warn("OZT MOCK requestShutdown called") }\n'
+      '        function requestLogoutPrompt() { console.warn("OZT MOCK requestLogoutPrompt called") } }')
 patch('Footer.qml', 'RowLayout {\n',
       'RowLayout {\n    objectName: "footerRow"\n    property alias sessions: sessionManagement\n')
 
