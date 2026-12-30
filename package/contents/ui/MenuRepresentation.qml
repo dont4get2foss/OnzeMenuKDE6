@@ -646,6 +646,7 @@ PlasmaCore.Dialog {
                         PropertyAnimation {
                             target: mainLists
                             properties: "opacity,x"
+                            duration: Kirigami.Units.shortDuration*2
                         }
                     }
 

@@ -25,7 +25,8 @@ under Plasma 6:
   id (krunner_bookmarksrunner).
 - contents/ui/main.qml: Plasma 6 APIs; explicit KRunner runner list; exposes the
   applet configuration to Kicker so hidden applications work.
-- contents/ui/MenuRepresentation.qml: Plasma 6 APIs; popup position fixes.
+- contents/ui/MenuRepresentation.qml: Plasma 6 APIs; popup position fixes; the
+  search list's hide animation follows the system animation speed.
 - contents/ui/CompactRepresentation.qml: Plasma 6 APIs; passes the panel button
   to the popup.
 - contents/ui/ItemGridView.qml, contents/ui/ItemGridView3.qml: Plasma 6 APIs;
