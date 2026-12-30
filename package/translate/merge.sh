@@ -63,6 +63,8 @@ xgettext \
 sed -i 's/"Content-Type: text\/plain; charset=CHARSET\\n"/"Content-Type: text\/plain; charset=UTF-8\\n"/' "template.pot.new"
 sed -i 's/# SOME DESCRIPTIVE TITLE./'"# Translation of ${widgetName} in LANGUAGE"'/' "template.pot.new"
 sed -i 's/# Copyright (C) YEAR THE PACKAGE'"'"'S COPYRIGHT HOLDER/'"# Copyright (C) $(date +%Y)"'/' "template.pot.new"
+# GPL-2 section 2(a) notice for this fork, under the copyright header.
+sed -i '/^# This file is distributed under the same license/a # Modified by dont4get2foss in December 2026: ported to Plasma 6 / Qt 6, with fixes. See package/MODIFICATIONS and the git history for details.' "template.pot.new"
 
 if [ -f "template.pot" ]; then
 	newPotDate=`grep "POT-Creation-Date:" template.pot.new | sed 's/.\{3\}$//'`

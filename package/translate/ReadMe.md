@@ -1,3 +1,4 @@
+<!-- Modified by dont4get2foss in December 2026: ported to Plasma 6 / Qt 6, with fixes. See package/MODIFICATIONS and the git history for details. -->
 > Zren based translation template, i18n scripts. [link](https://github.com/Zren/plasma-applet-tiledmenu)
 
 
@@ -34,13 +35,13 @@ Or if you know how to make a pull request
 ## Status
 |  Locale  |  Lines  | % Done|
 |----------|---------|-------|
-| Template |      40 |       |
-| de       |   32/40 |   80% |
-| fr       |   32/40 |   80% |
-| ko       |   32/40 |   80% |
-| nl       |   33/40 |   82% |
-| pt-br    |   32/40 |   80% |
-| ru       |   32/40 |   80% |
-| tr       |   28/40 |   70% |
-| uk       |   33/40 |   82% |
-| zh_CN    |   30/40 |   75% |
+| Template |      42 |       |
+| de       |   30/42 |   71% |
+| fr       |   30/42 |   71% |
+| ko       |   30/42 |   71% |
+| nl       |   31/42 |   73% |
+| pt-br    |   30/42 |   71% |
+| ru       |   31/42 |   73% |
+| tr       |   26/42 |   61% |
+| uk       |   31/42 |   73% |
+| zh_CN    |   29/42 |   69% |
