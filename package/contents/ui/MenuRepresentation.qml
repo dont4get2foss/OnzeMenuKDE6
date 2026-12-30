@@ -350,7 +350,7 @@ PlasmaCore.Dialog {
                 }
             ]
             transitions: Transition {
-                OpacityAnimator{ duration: Kirigami.Units.shortDuration*2 }
+                NumberAnimation { property: "opacity"; duration: Kirigami.Units.shortDuration*2 }
             }
         }
 
