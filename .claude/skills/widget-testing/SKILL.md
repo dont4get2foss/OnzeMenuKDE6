@@ -73,6 +73,17 @@ The steps file must log `READY {size, targets}`. The scenario `<steps>.drive.py`
 `at()/move_to()/glide()/press()/release()`. `--move-to X,Y` puts the menu on a given monitor
 first; get monitor geometry from `kscreen-doctor -o`.
 
+## Translations
+
+`oz-run.sh` never shows translations: it loads the package by path (`plasmoidviewer -a .`), and
+libplasma names the translation domain after that path, not `plasma_applet_OnzeMenu`. To check
+translated strings, symlink the instrumented copy into the throwaway data dir as
+`plasma/plasmoids/OnzeMenu`, then run `plasmoidviewer -a OnzeMenu` from there with the same
+XDG variables. Use `LANG=en_US.UTF-8 LANGUAGE=<lang>`: with only en_US generated, any other
+`LANG` falls back to C, and glibc then ignores `LANGUAGE`. Plasma reads the compiled
+`contents/locale/*/LC_MESSAGES/*.mo`, not the `.po` files. Rebuild them with `msgfmt` after a
+translation change.
+
 ## Performance work
 
 - `examples/search-latency.js` (can run `--real`) measures UI-thread stalls while typing.
