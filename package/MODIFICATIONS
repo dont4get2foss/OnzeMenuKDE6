@@ -59,3 +59,7 @@ Enhancements (enhancements branch, December 2026)
   off. Its two settings strings are translated in every catalog (translate/*.po,
   template.pot, ReadMe.md), and contents/locale/*/LC_MESSAGES/*.mo are rebuilt
   from them.
+- contents/ui/MenuRepresentation.qml, contents/ui/ItemGridView.qml,
+  contents/ui/ItemGridView3.qml: opening the menu no longer highlights the first
+  pinned app as if hovered; the first arrow key selects it instead, and Return
+  with nothing selected does nothing.

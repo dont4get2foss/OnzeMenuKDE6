@@ -113,7 +113,7 @@ PlasmaCore.Dialog {
 
 
     function reset() {
-        globalFavoritesGrid.tryActivate(0,0)
+        globalFavoritesGrid.focusWithoutSelection()
         searchField.clear();
         readySearch = false
         viewDocuments = false

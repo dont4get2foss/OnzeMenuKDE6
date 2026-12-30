@@ -86,6 +86,16 @@ FocusScope {
         return currentIndex - (currentRow() * Math.floor(width / cellWidth));
     }
 
+    // Takes keyboard focus without selecting an item, so nothing looks hovered when the menu opens.
+    // The first arrow key then selects the first item, and hovering works straight away
+    // (selecting an item turns hover tracking off until the pointer leaves an item).
+    function focusWithoutSelection() {
+        currentIndex = -1;
+        hoverArea.hoverEnabled = true;
+        gridView.focus = true;
+        focus = true;
+    }
+
     function lastRow() {
         var columns = Math.floor(width / cellWidth);
         return Math.ceil(count / columns) - 1;
@@ -323,7 +333,24 @@ FocusScope {
                     currentIndex = -1;
                 }
 
+                // With nothing selected, an arrow key selects the first item.
+                function selectFirstIfNone(event) {
+                    if (currentIndex !== -1 || count === 0) {
+                        return false;
+                    }
+                    event.accepted = true;
+                    currentIndex = 0;
+                    return true;
+                }
+
+                // Return with nothing selected would otherwise reach the menu, which types it into the search field.
+                Keys.onReturnPressed: event => { event.accepted = (currentIndex === -1); }
+                Keys.onEnterPressed: event => { event.accepted = (currentIndex === -1); }
+
                 Keys.onLeftPressed: event => {
+                    if (selectFirstIfNone(event)) {
+                        return;
+                    }
 
                     if (currentCol() !== 0) {
                         event.accepted = true;
@@ -334,6 +361,9 @@ FocusScope {
                 }
 
                 Keys.onRightPressed: event => {
+                    if (selectFirstIfNone(event)) {
+                        return;
+                    }
                     var columns = Math.floor(width / cellWidth);
 
 
@@ -346,6 +376,9 @@ FocusScope {
                 }
 
                 Keys.onUpPressed: event => {
+                    if (selectFirstIfNone(event)) {
+                        return;
+                    }
 
                     if (currentRow() !== 0) {
                         event.accepted = true;
@@ -357,6 +390,9 @@ FocusScope {
                 }
 
                 Keys.onDownPressed: event => {
+                    if (selectFirstIfNone(event)) {
+                        return;
+                    }
                     if (currentRow() < itemGrid.lastRow()) {
                         // Fix moveCurrentIndexDown()'s lack of proper spatial nav down
                         // into partial columns.
