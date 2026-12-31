@@ -37,8 +37,8 @@ pure QML/JS with no build step: the plasmoid package is `package/`, and its plug
 
 - `plasma6-port` holds the port plus fixes for Plasma-6-only regressions. `enhancements` is built
   on top of it with new improvements. `main` is the release branch: `plasma6-port` is merged
-  (fast-forward) into it and releases are tagged (`v1.00`). The Plasma 5 upstream is
-  `acd2821`.
+  (fast-forward) into it and releases are tagged (`v1.00` and up, with a matching `-enhanced` tag
+  on `enhancements`). Use the `release` skill to make one. The Plasma 5 upstream is `acd2821`.
 - Fix regressions on `plasma6-port`, then cherry-pick them into `enhancements`. The user's
   installed copy is built from `enhancements`.
 - Install or update with `.claude/scripts/oz-install.sh`. It checks that the installed copy
