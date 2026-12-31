@@ -36,6 +36,10 @@ Expect `MENU visible true`, `ALLAPPS sections N entries M`, search results, `DON
 - `trying to show an empty dialog`: the Dialog is shown before its mainItem has a size.
 - The `isScreenUiReady` TypeError: plasmoidviewer noise, already filtered out.
 
+Add `--headless` to run in an invisible KWin session of its own. Use it to run several tests at
+once, each with its own `OZ_WORK` dir: visible windows take focus from each other, which closes the
+menu and fails the test.
+
 `-l`/`-f` set the location and form factor: bottomedge/topedge/leftedge/rightedge/floating, and
 horizontal/vertical/planar.
 
