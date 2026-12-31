@@ -18,7 +18,7 @@ Ported from Plasma 5 / Qt 5 to Plasma 6 / Qt 6, and fixed behaviour that broke
 under Plasma 6:
 
 - metadata.json: replaces metadata.desktop (the Plasma 6 metadata format); version
-  1.00-enhanced, website of this fork.
+  1.01-enhanced, website of this fork.
 - metadata.desktop: removed (replaced by metadata.json).
 - contents/ui/ItemListDelegate.qml: removed (unused).
 - contents/config/main.xml: default extra search runner renamed to its Plasma 6
